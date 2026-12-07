@@ -25,7 +25,7 @@ export type CategoryId = (typeof CATEGORY_IDS)[number];
 export const categoryEnum = pgEnum("category", CATEGORY_IDS);
 
 // Expat tips: the stuff you only learn after living somewhere.
-export const TIP_KINDS = ["facebook_group", "whatsapp_group", "discount", "long_term", "advice"] as const;
+export const TIP_KINDS = ["facebook_group", "whatsapp_group", "discount", "long_term", "advice", "rental"] as const;
 export type TipKind = (typeof TIP_KINDS)[number];
 export const tipKindEnum = pgEnum("tip_kind", TIP_KINDS);
 

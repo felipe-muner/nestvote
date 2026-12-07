@@ -2,11 +2,16 @@
  * Da Nang: the first city with real places (is_sample = false), picked by Felipe, who lives there.
  * Descriptions only say what public listings confirm; ratings come from real votes, never from here.
  * Re-running is safe: the city and places are upserted by slug.
+ *
+ * Real contacts (apartment-rental WhatsApp groups, people on Facebook) are not committed: CLAUDE.md keeps real
+ * people and group links out of the public repo. They live in scripts/private/da-nang-rentals.json (git-ignored)
+ * and are loaded as tips when that file exists: [{ profile, kind, title, body, url }].
  * Run: pnpm db:da-nang
  */
-import { eq } from "drizzle-orm";
+import { existsSync, readFileSync } from "node:fs";
+import { and, eq } from "drizzle-orm";
 import { db } from "../lib/db";
-import { cities, places, type CategoryId } from "../lib/db/schema";
+import { cities, places, tips, type CategoryId, type ProfileId, type TipKind } from "../lib/db/schema";
 import { slugify } from "../lib/slug";
 
 type RealPlace = {
@@ -197,6 +202,18 @@ async function main() {
 
   const n = await db.$count(places, eq(places.cityId, city.id));
   console.log(`Da Nang: ${n} places`);
+
+  const privateFile = new URL("./private/da-nang-rentals.json", import.meta.url);
+  if (existsSync(privateFile)) {
+    const contacts = JSON.parse(readFileSync(privateFile, "utf8")) as { profile: ProfileId; kind: TipKind; title: string; body: string; url: string }[];
+    for (const c of contacts) {
+      const values = { cityId: city.id, profile: c.profile, kind: c.kind, title: c.title, body: c.body, url: c.url, isSample: false };
+      const [existing] = await db.select({ id: tips.id }).from(tips).where(and(eq(tips.cityId, city.id), eq(tips.url, c.url)));
+      if (existing) await db.update(tips).set(values).where(eq(tips.id, existing.id));
+      else await db.insert(tips).values(values);
+    }
+    console.log(`Da Nang: ${contacts.length} contacts from scripts/private`);
+  }
 }
 
 main()

@@ -9,6 +9,7 @@ import { HeroBanner } from "@/components/hero-banner";
 import { PlaceCard } from "@/components/place-card";
 import { PlaceMap, type MapPlace } from "@/components/place-map";
 import { ProfileTabs } from "@/components/profile-tabs";
+import { ContactCard } from "@/components/contact-card";
 import { CityBoardSkeleton } from "@/components/skeletons";
 import { StatStrip } from "@/components/stat-strip";
 import { Button } from "@/components/ui/button";
@@ -47,6 +48,10 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
   // Without accounts nobody can vote or post tips, so zero counts and empty tip pages stay hidden.
   const showVotes = accountsEnabled || profileVotes > 0;
   const showTips = accountsEnabled || cityTips.length > 0;
+  // Oldest first, so contacts keep the order they were added in.
+  const rentals = cityTips
+    .filter(({ tip }) => tip.kind === "rental" && tip.url)
+    .sort((a, b) => a.tip.createdAt.getTime() - b.tip.createdAt.getTime());
   const stats = showVotes
     ? [
         { label: "Places", value: String(ranked.length) },
@@ -117,6 +122,22 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
             <span className="text-sm text-muted-foreground">Hover a pin to see the place</span>
           </div>
           <PlaceMap places={pins} />
+        </section>
+      ) : null}
+
+      {rentals.length > 0 ? (
+        <section className="space-y-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-sans text-3xl font-light tracking-[-0.03em]">
+              <span aria-hidden>🏠</span> Where to rent an apartment
+            </h2>
+            <span className="text-sm text-muted-foreground">Channels to find a place</span>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {rentals.map(({ tip }) => (
+              <ContactCard key={tip.id} title={tip.title} body={tip.body} url={tip.url!} />
+            ))}
+          </div>
         </section>
       ) : null}
 

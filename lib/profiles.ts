@@ -67,6 +67,7 @@ export const TIP_KIND_META: Record<TipKind, { label: string; emoji: string }> = 
   discount: { label: "Discount", emoji: "🏷️" },
   long_term: { label: "Long-term deal", emoji: "📅" },
   advice: { label: "Local advice", emoji: "💡" },
+  rental: { label: "Apartment rental", emoji: "🏠" },
 };
 
 /** A place is recommended for a profile when enough people of that profile rated it well. */
