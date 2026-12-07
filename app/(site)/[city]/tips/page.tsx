@@ -10,7 +10,7 @@ import { ProfileTabs } from "@/components/profile-tabs";
 import { TipForm } from "@/components/tip-form";
 import { Button } from "@/components/ui/button";
 import { HeroBanner } from "@/components/hero-banner";
-import { coverFor } from "@/lib/images";
+import { coverFor, photoFor } from "@/lib/images";
 import { HeaderSkeleton, ListSkeleton } from "@/components/skeletons";
 
 export default function TipsPage(props: PageProps<"/[city]/tips">) {
@@ -42,6 +42,7 @@ async function Tips({ params, searchParams }: Pick<PageProps<"/[city]/tips">, "p
       <HeroBanner
         compact
         image={coverFor(city.slug)}
+        credit={photoFor(city.slug)}
         alt={city.name}
         eyebrow={
           <Link className="underline" href={`/${city.slug}?profile=${profile}`}>

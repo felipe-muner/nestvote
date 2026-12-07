@@ -10,6 +10,7 @@ export function HeroBanner({
   subtitle,
   children,
   compact = false,
+  credit,
 }: {
   image: string;
   alt: string;
@@ -18,6 +19,8 @@ export function HeroBanner({
   subtitle?: string | null;
   children?: ReactNode;
   compact?: boolean;
+  /** Photographer credit, shown small in the corner. */
+  credit?: { by: string; profile: string; source?: string };
 }) {
   return (
     <section className={`relative overflow-hidden rounded-[32px] ring-1 ring-white/15 ${compact ? "h-64 sm:h-72" : "h-80 sm:h-[26rem]"}`}>
@@ -29,6 +32,17 @@ export function HeroBanner({
         {subtitle ? <p className="mt-3 max-w-2xl text-base text-white/75 sm:text-lg">{subtitle}</p> : null}
         {children ? <div className="mt-5">{children}</div> : null}
       </div>
+      {credit ? (
+        <a
+          href={credit.profile}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute right-4 top-4 rounded-full bg-black/35 px-2.5 py-1 text-[10px] text-white/70 backdrop-blur transition-colors hover:text-white sm:right-6 sm:top-5"
+        >
+          Photo: {credit.by}
+          {credit.source ? ` / ${credit.source}` : null}
+        </a>
+      ) : null}
     </section>
   );
 }

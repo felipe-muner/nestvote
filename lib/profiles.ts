@@ -18,7 +18,7 @@ export const PROFILES: Record<ProfileId, ProfileMeta> = {
     plural: "digital nomads",
     emoji: "💻",
     tagline: "You work online. You need a bed, fast wifi, good food and a reason to stay a month.",
-    needs: ["work", "sleep", "food", "fun", "community"],
+    needs: ["work", "sleep", "food", "wellness", "fun", "community"],
     color: "bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-100",
   },
   volunteer: {
@@ -27,7 +27,7 @@ export const PROFILES: Record<ProfileId, ProfileMeta> = {
     plural: "volunteers",
     emoji: "🌱",
     tagline: "Little money, lots of time. Sleep and eat for free in exchange for a few hours of help, and live the place.",
-    needs: ["sleep", "food", "community", "fun"],
+    needs: ["sleep", "food", "community", "fun", "wellness"],
     color: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100",
   },
   luxury: {
@@ -36,7 +36,7 @@ export const PROFILES: Record<ProfileId, ProfileMeta> = {
     plural: "lush travelers",
     emoji: "🥂",
     tagline: "Budget is not the question. Where is it really worth it, according to people who paid?",
-    needs: ["sleep", "food", "fun"],
+    needs: ["sleep", "food", "wellness", "fun"],
     color: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100",
   },
   expat: {
@@ -45,7 +45,7 @@ export const PROFILES: Record<ProfileId, ProfileMeta> = {
     plural: "expats",
     emoji: "🏡",
     tagline: "You live here. You know the groups, the long-term deals and the discounts tourists never get.",
-    needs: ["community", "sleep", "food", "work", "fun"],
+    needs: ["community", "sleep", "food", "work", "wellness", "fun"],
     color: "bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-100",
   },
 };
@@ -58,6 +58,7 @@ export const CATEGORIES: Record<CategoryId, { label: string; emoji: string; ques
   fun: { label: "Where to have fun", emoji: "🎉", question: "What to do" },
   work: { label: "Where to work", emoji: "📶", question: "Where to work" },
   community: { label: "Where to meet people", emoji: "🤝", question: "Where to meet people" },
+  wellness: { label: "Where to train & recover", emoji: "💪", question: "Where to train and recover" },
 };
 
 export const TIP_KIND_META: Record<TipKind, { label: string; emoji: string }> = {

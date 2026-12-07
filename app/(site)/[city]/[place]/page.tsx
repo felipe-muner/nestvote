@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { BadgeCheck, ExternalLink, Laptop, MapPin, Sprout } from "lucide-react";
 import { auth } from "@/lib/auth";
-import { coverFor } from "@/lib/images";
+import { coverFor, photoFor } from "@/lib/images";
 import { CATEGORIES, PROFILES, PROFILE_IDS, RECOMMEND_MIN_VOTES, isProfileId } from "@/lib/profiles";
 import { getPlace } from "@/lib/queries";
 import { HeroBanner } from "@/components/hero-banner";
@@ -45,8 +45,13 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
     <div className="space-y-8">
       <HeroBanner
         compact
-        image={coverFor(place.city.slug)}
-        alt={place.city.name}
+        image={place.photo ?? coverFor(place.city.slug)}
+        credit={
+          place.photo && place.photoCredit
+            ? { by: place.photoCredit, profile: place.photoCreditUrl ?? place.website ?? "#" }
+            : photoFor(place.city.slug)
+        }
+        alt={place.photo ? place.name : place.city.name}
         eyebrow={
           <>
             <Link className="underline" href={`/${place.city.slug}?profile=${defaultProfile}`}>

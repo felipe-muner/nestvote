@@ -71,7 +71,7 @@ export function ShareCard({
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, opacity: 0.85 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <LogoMark size={52} nest="#F59E0B" check="#34D399" />
+          <LogoMark size={52} />
           NestVote
         </div>
         <div>{footer}</div>

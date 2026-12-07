@@ -1,24 +1,29 @@
 /**
- * Cover images. One place to swap placeholders for real photography.
- * Until real photos land in public/img, covers come from Lorem Picsum by fixed photo id,
- * chosen to read as landscapes and places rather than random objects.
+ * Real photography for city covers, stored in public/img/cities (free Unsplash License, credited below).
+ * A city without its own photo falls back to a general travel photo until one is added.
  */
-const PICSUM_ID: Record<string, number> = {
-  hero: 1015,
-  "koh-phangan": 1011,
-  "chiang-mai": 1018,
-  lisbon: 1040,
-  canggu: 1036,
-  medellin: 1016,
-};
-const LOCAL: Record<string, string> = {
-  // "koh-phangan": "/img/cities/koh-phangan.jpg",
+type Photo = { src: string; by: string; profile: string; source: string };
+
+const unsplash = (username: string) => `https://unsplash.com/@${username}?utm_source=nestvote&utm_medium=referral`;
+
+export const CITY_PHOTOS: Record<string, Photo> = {
+  "da-nang": { src: "/img/cities/da-nang.jpg", by: "Thach Tran", source: "Unsplash", profile: unsplash("thachtranvn") },
+  "koh-phangan": { src: "/img/cities/koh-phangan.jpg", by: "Max Böttinger", source: "Unsplash", profile: unsplash("maxboettinger") },
+  "chiang-mai": { src: "/img/cities/chiang-mai.jpg", by: "CJ", source: "Unsplash", profile: unsplash("c_j_") },
+  lisbon: { src: "/img/cities/lisbon.jpg", by: "Liam McKay", source: "Unsplash", profile: unsplash("liammckay") },
+  canggu: { src: "/img/cities/canggu.jpg", by: "Mentari Fbc", source: "Unsplash", profile: unsplash("mentari_fbc") },
+  medellin: { src: "/img/cities/medellin.jpg", by: "Jimmy Hu", source: "Unsplash", profile: unsplash("woomantsing") },
 };
 
-export function coverFor(key: string, width = 1600, height = 1000): string {
-  if (LOCAL[key]) return LOCAL[key];
-  const id = PICSUM_ID[key];
-  return id ? `https://picsum.photos/id/${id}/${width}/${height}` : `https://picsum.photos/seed/nestvote-${key}/${width}/${height}`;
+const FALLBACK: Photo = { src: "/img/cities/hero.jpg", by: "Felix Rostig", source: "Unsplash", profile: unsplash("felixrstg") };
+
+export function photoFor(slug: string): Photo {
+  return CITY_PHOTOS[slug] ?? FALLBACK;
 }
 
-export const HERO_IMAGE = coverFor("hero", 1600, 1200);
+export function coverFor(slug: string): string {
+  return photoFor(slug).src;
+}
+
+/** First slide of the home carousel (cities are listed by name), so the fallback and the carousel match. */
+export const HERO_IMAGE = CITY_PHOTOS.canggu.src;

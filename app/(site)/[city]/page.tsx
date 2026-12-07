@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Lightbulb, Plus } from "lucide-react";
-import { coverFor } from "@/lib/images";
+import { coverFor, photoFor } from "@/lib/images";
 import { CATEGORIES, PROFILES, isProfileId } from "@/lib/profiles";
 import { getCityBoard, getCityBySlug, getCityCostSnapshot, rankForProfile } from "@/lib/queries";
 import { HeroBanner } from "@/components/hero-banner";
@@ -45,7 +45,7 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
 
   return (
     <div className="space-y-8">
-      <HeroBanner image={coverFor(city.slug)} alt={`${city.name}, ${city.country}`} eyebrow={city.country} title={city.name} subtitle={city.tagline}>
+      <HeroBanner image={coverFor(city.slug)} credit={photoFor(city.slug)} alt={`${city.name}, ${city.country}`} eyebrow={city.country} title={city.name} subtitle={city.tagline}>
         <ProfileTabs basePath={`/${city.slug}`} active={profile} />
       </HeroBanner>
 
@@ -88,7 +88,7 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
                 {list.filter((p) => p.stats[profile].recommended).length} of {list.length} confirmed
               </span>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p) => (
                 <PlaceCard key={p.id} place={p} citySlug={city.slug} profile={profile} />
               ))}

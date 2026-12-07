@@ -8,7 +8,7 @@ import { HeroCarousel } from "@/components/home/hero-carousel";
 /** Background: a carousel of the cities' photos. */
 export async function HeroBackground() {
   const rows = await getCities();
-  const slides = rows.map(({ city }) => ({ src: coverFor(city.slug, 2000, 1250), name: city.name, country: city.country }));
+  const slides = rows.map(({ city }) => ({ src: coverFor(city.slug), name: city.name, country: city.country }));
   return <HeroCarousel slides={slides} />;
 }
 

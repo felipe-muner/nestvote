@@ -20,7 +20,7 @@ export type ProfileId = (typeof PROFILE_IDS)[number];
 export const profileEnum = pgEnum("profile", PROFILE_IDS);
 
 // What a place is for.
-export const CATEGORY_IDS = ["sleep", "food", "fun", "work", "community"] as const;
+export const CATEGORY_IDS = ["sleep", "food", "fun", "work", "community", "wellness"] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 export const categoryEnum = pgEnum("category", CATEGORY_IDS);
 
@@ -97,6 +97,10 @@ export const places = pgTable(
     description: text("description"),
     address: text("address"),
     website: text("website"),
+    /** Photo of the place (path under /public or URL) and who it comes from. */
+    photo: text("photo"),
+    photoCredit: text("photo_credit"),
+    photoCreditUrl: text("photo_credit_url"),
     /** 1 = free / very cheap, 4 = luxury */
     priceLevel: integer("price_level"),
     /** Volunteers: does this place take helpers in exchange for bed and food? */

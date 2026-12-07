@@ -19,7 +19,7 @@ export function CityCard({
     <Link href={href} className="group relative block overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow hover:shadow-md">
       <div className="relative aspect-[4/3]">
         <Image
-          src={coverFor(city.slug, 1200, 900)}
+          src={coverFor(city.slug)}
           alt={`${city.name}, ${city.country}`}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

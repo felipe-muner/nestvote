@@ -1,20 +1,15 @@
 import { cn } from "@/lib/utils";
 
 /**
- * NestVote mark: a woven nest with a checkmark rising out of it.
- * Plain SVG with inline attributes so it also renders inside next/og share images.
+ * NestVote mark: a nest (bowl) with a checkmark rising out of it, in one colour.
+ * The notch in the bowl is part of the path, not a mask, so the mark sits on any background
+ * and renders inside next/og share images.
  */
-export function LogoMark({
-  size = 28,
-  nest = "#D97706",
-  check = "#059669",
-  className,
-}: {
-  size?: number;
-  nest?: string;
-  check?: string;
-  className?: string;
-}) {
+export const MARK_BOWL = "M6 34H19.3L23.9 38.6A6.5 6.5 0 0 0 33.35 38.32L37.2 34H58A26 22 0 0 1 6 34Z";
+export const MARK_CHECK = "M20 25.5L28.5 34L49 11";
+export const BRAND_GREEN = "#34D399";
+
+export function LogoMark({ size = 28, color = BRAND_GREEN, className }: { size?: number; color?: string; className?: string }) {
   return (
     <svg
       width={size}
@@ -26,26 +21,18 @@ export function LogoMark({
       aria-label="NestVote"
       className={className}
     >
-      {/* nest bowl: three woven strands */}
-      <path d="M9 35 A23 23 0 0 0 55 35" stroke={nest} strokeWidth="6" strokeLinecap="round" />
-      <path d="M16 39 A16 14 0 0 0 48 39" stroke={nest} strokeWidth="5" strokeLinecap="round" opacity="0.8" />
-      <path d="M23 44 A9 8 0 0 0 41 44" stroke={nest} strokeWidth="4" strokeLinecap="round" opacity="0.6" />
-      {/* rim highlights, like straw ends */}
-      <path d="M6 31 L12 35" stroke={nest} strokeWidth="4" strokeLinecap="round" />
-      <path d="M58 31 L52 35" stroke={nest} strokeWidth="4" strokeLinecap="round" />
-      {/* checkmark rising from the nest */}
-      <path d="M21 27 L30 36 L50 12" stroke={check} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={MARK_BOWL} fill={color} />
+      <path d={MARK_CHECK} stroke={color} strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-export function Logo({ className, markSize = 28 }: { className?: string; markSize?: number }) {
+/** Mark + wordmark, one colour for the word so it reads as a single logo. */
+export function Logo({ className, markSize = 26 }: { className?: string; markSize?: number }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark size={markSize} />
-      <span className="font-heading text-xl font-semibold tracking-tight">
-        Nest<span className="text-emerald-700 dark:text-emerald-400">Vote</span>
-      </span>
+      <span className="font-sans text-[18px] font-bold tracking-[-0.035em]">NestVote</span>
     </span>
   );
 }

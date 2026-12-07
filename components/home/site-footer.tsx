@@ -6,7 +6,7 @@ export function DarkFooter() {
     <footer className="relative overflow-hidden px-5 pt-16 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/35 sm:flex-row sm:items-center sm:justify-between">
         <span className="flex items-center gap-2">
-          <LogoMark size={16} nest="#F59E0B" check="#34D399" /> NestVote · open source on{" "}
+          <LogoMark size={16} /> NestVote · open source on{" "}
           <a className="underline" href="https://github.com/felipe-muner/nestvote" target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

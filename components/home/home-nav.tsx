@@ -15,8 +15,8 @@ export function HomeNav({ onHome = false }: { onHome?: boolean }) {
       <div className="px-3 pt-3 sm:px-5 sm:pt-4">
         <nav className="mx-auto flex max-w-[1400px] items-center justify-between rounded-full border border-white/10 bg-[#061109]/70 py-1.5 pl-4 pr-1.5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:pl-5">
           <Link href="/" className="flex items-center gap-2.5" aria-label="NestVote home">
-            <LogoMark size={24} nest="#F59E0B" check="#34D399" />
-            <span className="font-heading text-[17px] font-semibold tracking-tight text-white">NestVote</span>
+            <LogoMark size={26} />
+            <span className="font-sans text-[18px] font-bold tracking-[-0.035em] text-white">NestVote</span>
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 lg:inline">/ voted by people like you</span>
           </Link>
           <div className="hidden items-center md:flex">
