@@ -12,7 +12,7 @@ licence. If you own one of them and want it removed, open an issue.
 | ivegan.jpg | iVegan Supershop | https://ivegansupershop.com |
 | mesala.jpg | Mesala | https://mesala.vn |
 | cham-riverside.jpg | Cham Riverside | https://chamriverside.com |
-| hideout-wellness-venue-spa.jpg | Hideout Wellness | https://hideoutwellness.com |
+| hideout-pool.jpg | Hideout Wellness | https://hideoutwellness.com |
 | tamtaygym.jpg | TamTay Gym | https://tamtaygym.com |
 | loving-vegan.jpg | Loving Vegan | https://www.facebook.com/LovingVeganRestaurant/ (page cover) |
 | pig-gym.jpg | PIG GYM | https://www.facebook.com/piggym1 |

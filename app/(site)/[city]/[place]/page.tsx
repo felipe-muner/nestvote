@@ -41,6 +41,9 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
   const defaultProfile = isProfileId(sp.profile) ? sp.profile : "nomad";
   const cat = CATEGORIES[place.category];
   const confirmedFor = PROFILE_IDS.filter((p) => place.stats[p].recommended);
+  // Without accounts nobody can vote or review, so empty vote and review sections stay hidden.
+  const showVotes = accountsEnabled || PROFILE_IDS.some((p) => place.stats[p].votes > 0);
+  const showReviews = accountsEnabled || place.reviews.length > 0;
 
   return (
     <div className="space-y-8">
@@ -116,6 +119,7 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
             </div>
           </section>
 
+          {showVotes ? (
           <section className="space-y-3">
             <h2 className="text-2xl">Who recommends it</h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -146,7 +150,9 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
               })}
             </div>
           </section>
+          ) : null}
 
+          {showReviews ? (
           <section className="space-y-3">
             <h2 className="text-2xl">What people said</h2>
             {place.reviews.length === 0 ? (
@@ -177,6 +183,7 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
               </ul>
             )}
           </section>
+          ) : null}
         </div>
 
         {accountsEnabled ? (

@@ -82,17 +82,41 @@ function PinCard({ place }: { place: MapPlace }) {
  * Dark map with one pin per place. Hover (or tab to) a pin for a card with the photo; click it to open the place.
  * The card lives outside Leaflet so it can extend past the map edge, and flips below the pin near the top.
  * Pins close together are grouped into a numbered bubble; click it to zoom in.
+ * Zooming works like Google Maps on a website: ⌘/Ctrl + scroll (or a trackpad pinch) zooms, a plain scroll keeps
+ * scrolling the page and shows a hint; on phones one finger scrolls the page and two fingers move the map.
  * Leaflet with OpenStreetMap tiles (darkened in CSS), so no API key is needed.
  */
 export function PlaceMap({ places }: { places: MapPlace[] }) {
   const el = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const router = useRouter();
   const [hover, setHover] = useState<Hover | null>(null);
+  const [hint, setHint] = useState<{ text: string; visible: boolean }>({ text: "", visible: false });
 
   useEffect(() => {
     let cancelled = false;
     let map: import("leaflet").Map | undefined;
     const roots: Root[] = [];
+
+    let hintTimer: ReturnType<typeof setTimeout> | undefined;
+    const flashHint = (text: string) => {
+      setHint({ text, visible: true });
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => setHint((h) => ({ ...h, visible: false })), 1400);
+    };
+    // A plain wheel scrolls the page: stop it before Leaflet sees it. With ⌘/Ctrl held (a trackpad pinch also
+    // sends Ctrl), let it through so Leaflet zooms and keeps the browser from zooming the page.
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) return;
+      e.stopPropagation();
+      flashHint(/Mac|iPhone|iPad/.test(navigator.userAgent) ? "Use ⌘ + scroll to zoom the map" : "Use Ctrl + scroll to zoom the map");
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1) flashHint("Use two fingers to move the map");
+    };
+    const box = wrap.current;
+    box?.addEventListener("wheel", onWheel, { capture: true });
+    box?.addEventListener("touchmove", onTouchMove, { passive: true });
 
     (async () => {
       const L = (await import("leaflet")).default;
@@ -101,7 +125,10 @@ export function PlaceMap({ places }: { places: MapPlace[] }) {
       await import("leaflet.markercluster");
       if (cancelled || !el.current) return;
 
-      map = L.map(el.current, { scrollWheelZoom: false, zoomControl: true });
+      // On touch screens one finger is left to the page (Leaflet then sets touch-action: pan-x pan-y) and two
+      // fingers pinch and move the map.
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      map = L.map(el.current, { scrollWheelZoom: true, dragging: !touch, zoomControl: true });
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         maxZoom: 19,
@@ -160,6 +187,9 @@ export function PlaceMap({ places }: { places: MapPlace[] }) {
 
     return () => {
       cancelled = true;
+      clearTimeout(hintTimer);
+      box?.removeEventListener("wheel", onWheel, { capture: true });
+      box?.removeEventListener("touchmove", onTouchMove);
       map?.remove();
       // Unmount after the current render pass; React warns when a root unmounts synchronously during one.
       setTimeout(() => roots.forEach((r) => r.unmount()));
@@ -167,13 +197,19 @@ export function PlaceMap({ places }: { places: MapPlace[] }) {
   }, [places, router]);
 
   return (
-    <div className="relative">
+    <div ref={wrap} className="relative">
       <div
         ref={el}
         role="region"
         aria-label="Map of the places"
         className="nv-map isolate h-[440px] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#0b1410]"
       />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 grid place-items-center rounded-3xl bg-black/50 px-6 text-center text-base font-medium text-white transition-opacity duration-300 ${hint.visible ? "opacity-100" : "opacity-0"}`}
+      >
+        {hint.text}
+      </div>
       {hover ? (
         <div
           key={hover.place.slug}

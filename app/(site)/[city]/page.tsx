@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Lightbulb, Plus } from "lucide-react";
 import { coverFor, photoFor } from "@/lib/images";
 import { CATEGORIES, PROFILES, isProfileId } from "@/lib/profiles";
-import { getCityBoard, getCityBySlug, getCityCostSnapshot, rankForProfile } from "@/lib/queries";
+import { getCityBoard, getCityBySlug, getCityCostSnapshot, getTips, rankForProfile } from "@/lib/queries";
 import { HeroBanner } from "@/components/hero-banner";
 import { PlaceCard } from "@/components/place-card";
 import { PlaceMap, type MapPlace } from "@/components/place-map";
@@ -39,11 +39,31 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
 
   const profile = isProfileId(sp.profile) ? sp.profile : "nomad";
   const meta = PROFILES[profile];
-  const [board, costs] = await Promise.all([getCityBoard(city.id), getCityCostSnapshot(city.id)]);
+  const [board, costs, cityTips] = await Promise.all([getCityBoard(city.id), getCityCostSnapshot(city.id), getTips(city.id)]);
   const cost = costs[profile];
   const ranked = rankForProfile(board, profile);
   const recommendedCount = ranked.filter((p) => p.stats[profile].recommended).length;
   const profileVotes = ranked.reduce((n, p) => n + p.stats[profile].votes, 0);
+  // Without accounts nobody can vote or post tips, so zero counts and empty tip pages stay hidden.
+  const showVotes = accountsEnabled || profileVotes > 0;
+  const showTips = accountsEnabled || cityTips.length > 0;
+  const stats = showVotes
+    ? [
+        { label: "Places", value: String(ranked.length) },
+        { label: `Confirmed for ${meta.plural}`, value: String(recommendedCount) },
+        { label: `${meta.label} votes`, value: String(profileVotes) },
+        {
+          label: "Median bed / month",
+          value: cost.reports === 0 ? "—" : cost.medianMonthlyCostUsd === 0 ? "Free" : `$${cost.medianMonthlyCostUsd}`,
+        },
+      ]
+    : [
+        { label: "Places", value: String(ranked.length) },
+        ...meta.needs.flatMap((cat) => {
+          const n = ranked.filter((p) => p.category === cat).length;
+          return n > 0 ? [{ label: CATEGORIES[cat].question, value: String(n) }] : [];
+        }),
+      ].slice(0, 4);
   const pins: MapPlace[] = ranked.flatMap((p) =>
     p.latitude !== null && p.longitude !== null
       ? [
@@ -74,27 +94,19 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
         <p className="text-lg">
           <span aria-hidden>{meta.emoji}</span> {meta.tagline}
         </p>
-        <StatStrip
-          items={[
-            { label: "Places", value: String(ranked.length) },
-            { label: `Confirmed for ${meta.plural}`, value: String(recommendedCount) },
-            { label: `${meta.label} votes`, value: String(profileVotes) },
-            {
-              label: "Median bed / month",
-              value: cost.reports === 0 ? "—" : cost.medianMonthlyCostUsd === 0 ? "Free" : `$${cost.medianMonthlyCostUsd}`,
-            },
-          ]}
-        />
+        <StatStrip items={stats} />
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" render={<Link href={`/${city.slug}/tips?profile=${profile}`} />}>
-            <Lightbulb className="size-4" /> Insider tips: groups, discounts, long-term deals
-          </Button>
+          {showTips ? (
+            <Button variant="outline" render={<Link href={`/${city.slug}/tips?profile=${profile}`} />}>
+              <Lightbulb className="size-4" /> Insider tips: groups, discounts, long-term deals
+            </Button>
+          ) : null}
           {accountsEnabled ? (
             <Button variant="ghost" render={<Link href={`/submit?city=${city.slug}`} />}>
               <Plus className="size-4" /> Add a place
             </Button>
           ) : null}
-          <span className="text-xs text-muted-foreground">Votes are weighted by stay length.</span>
+          {showVotes ? <span className="text-xs text-muted-foreground">Votes are weighted by stay length.</span> : null}
         </div>
       </div>
 

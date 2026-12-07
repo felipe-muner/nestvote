@@ -131,7 +131,8 @@ const PLACES: RealPlace[] = [
  * Photos published by each place itself (its website, Facebook page or owner photos on Google Maps),
  * stored in public/img/places/da-nang and credited to the place.
  */
-const PHOTOS: Record<string, { credit: string; url: string }> = {
+/** `file` overrides the default `<slug>.jpg`; a new name also skips image caches when a photo is replaced. */
+const PHOTOS: Record<string, { credit: string; url: string; file?: string }> = {
   "loving-vegan": { credit: "Loving Vegan", url: "https://www.facebook.com/LovingVeganRestaurant/" },
   "pig-gym": { credit: "PIG GYM", url: "https://www.facebook.com/piggym1" },
   "my-an-sport-center": { credit: "My An Sport Center", url: "https://www.facebook.com/myansportcenter/" },
@@ -142,7 +143,7 @@ const PHOTOS: Record<string, { credit: string; url: string }> = {
   ivegan: { credit: "iVegan", url: "https://ivegansupershop.com" },
   mesala: { credit: "Mesala", url: "https://mesala.vn" },
   "cham-riverside": { credit: "Cham Riverside", url: "https://chamriverside.com" },
-  "hideout-wellness-venue-spa": { credit: "Hideout Wellness", url: "https://hideoutwellness.com" },
+  "hideout-wellness-venue-spa": { credit: "Hideout Wellness", url: "https://hideoutwellness.com", file: "hideout-pool.jpg" },
   tamtaygym: { credit: "TamTay Gym", url: "https://tamtaygym.com" },
 };
 
@@ -181,7 +182,7 @@ async function main() {
       address: p.address ?? null,
       website: p.website ?? null,
       priceLevel: p.priceLevel,
-      photo: photo ? `/img/places/da-nang/${slug}.jpg` : null,
+      photo: photo ? `/img/places/da-nang/${photo.file ?? `${slug}.jpg`}` : null,
       photoCredit: photo?.credit ?? null,
       photoCreditUrl: photo?.url ?? null,
       latitude: COORDS[slug]?.[0] ?? null,

@@ -109,26 +109,29 @@ export function PlaceCard({ place, citySlug, profile }: { place: PlaceWithStats;
           </div>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-white/55">
-          <span>
-            {s.votes === 0
-              ? accountsEnabled
-                ? `Be the first ${meta.label.toLowerCase()} to vote`
-                : `No ${meta.label.toLowerCase()} votes yet`
-              : s.votes < RECOMMEND_MIN_VOTES
-                ? `${s.votes} ${s.votes === 1 ? meta.label.toLowerCase() : meta.plural} · ${RECOMMEND_MIN_VOTES - s.votes} more to confirm`
-                : `${s.votes} ${meta.plural} rated it`}
-          </span>
-          {others.length > 0 ? (
-            <span className="flex shrink-0 gap-2">
-              {others.map((p) => (
-                <span key={p} title={`${PROFILES[p].plural}: ${place.stats[p].avg.toFixed(1)} from ${place.stats[p].votes}`}>
-                  {PROFILES[p].emoji} {place.stats[p].avg.toFixed(1)}
-                </span>
-              ))}
+        {/* Without accounts nobody can vote, so the vote line only appears when there are votes to show. */}
+        {accountsEnabled || s.votes > 0 || others.length > 0 ? (
+          <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-white/55">
+            <span>
+              {s.votes === 0
+                ? accountsEnabled
+                  ? `Be the first ${meta.label.toLowerCase()} to vote`
+                  : null
+                : s.votes < RECOMMEND_MIN_VOTES && accountsEnabled
+                  ? `${s.votes} ${s.votes === 1 ? meta.label.toLowerCase() : meta.plural} · ${RECOMMEND_MIN_VOTES - s.votes} more to confirm`
+                  : `${s.votes} ${s.votes === 1 ? meta.label.toLowerCase() : meta.plural} rated it`}
             </span>
-          ) : null}
-        </div>
+            {others.length > 0 ? (
+              <span className="flex shrink-0 gap-2">
+                {others.map((p) => (
+                  <span key={p} title={`${PROFILES[p].plural}: ${place.stats[p].avg.toFixed(1)} from ${place.stats[p].votes}`}>
+                    {PROFILES[p].emoji} {place.stats[p].avg.toFixed(1)}
+                  </span>
+                ))}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </Link>
   );
