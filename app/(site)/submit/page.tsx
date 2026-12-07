@@ -1,10 +1,13 @@
 import { Suspense } from "react";
 import { getCities } from "@/lib/queries";
 import { PlaceForm } from "@/components/place-form";
+import { notFound } from "next/navigation";
+import { accountsEnabled } from "@/lib/features";
 
-export const metadata = { title: "Add a place" };
+export const metadata = { title: accountsEnabled ? "Add a place" : "Not found" };
 
 export default function SubmitPage(props: PageProps<"/submit">) {
+  if (!accountsEnabled) notFound();
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <div className="space-y-3">

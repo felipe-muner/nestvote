@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { HeroBanner } from "@/components/hero-banner";
 import { coverFor, photoFor } from "@/lib/images";
 import { HeaderSkeleton, ListSkeleton } from "@/components/skeletons";
+import { accountsEnabled } from "@/lib/features";
 
 export default function TipsPage(props: PageProps<"/[city]/tips">) {
   return (
@@ -57,7 +58,7 @@ async function Tips({ params, searchParams }: Pick<PageProps<"/[city]/tips">, "p
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">For {PROFILES[profile].plural}</h2>
-        {mine.length === 0 ? <p className="text-sm text-muted-foreground">No tips for {PROFILES[profile].plural} yet. Share the first one below.</p> : null}
+        {mine.length === 0 ? <p className="text-sm text-muted-foreground">No tips for {PROFILES[profile].plural} yet.{accountsEnabled ? " Share the first one below." : ""}</p> : null}
         <ul className="space-y-3">
           {mine.map(({ tip, userName }) => (
             <TipItem key={tip.id} tip={tip} userName={userName} citySlug={city.slug} />
@@ -76,10 +77,12 @@ async function Tips({ params, searchParams }: Pick<PageProps<"/[city]/tips">, "p
         </section>
       ) : null}
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Share a tip</h2>
-        <TipForm citySlug={city.slug} />
-      </section>
+      {accountsEnabled ? (
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold">Share a tip</h2>
+          <TipForm citySlug={city.slug} />
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -111,11 +114,17 @@ function TipItem({
             <ExternalLink className="size-4" /> Open link
           </a>
         ) : null}
-        <form action={voteTip.bind(null, tip.id, citySlug)}>
-          <Button type="submit" size="sm" variant="outline">
-            <ThumbsUp className="size-4" /> Helpful · {tip.helpfulCount}
-          </Button>
-        </form>
+        {accountsEnabled ? (
+          <form action={voteTip.bind(null, tip.id, citySlug)}>
+            <Button type="submit" size="sm" variant="outline">
+              <ThumbsUp className="size-4" /> Helpful · {tip.helpfulCount}
+            </Button>
+          </form>
+        ) : tip.helpfulCount > 0 ? (
+          <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
+            <ThumbsUp className="size-4" /> {tip.helpfulCount} found this helpful
+          </span>
+        ) : null}
       </div>
     </li>
   );

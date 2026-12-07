@@ -101,6 +101,8 @@ export const places = pgTable(
     photo: text("photo"),
     photoCredit: text("photo_credit"),
     photoCreditUrl: text("photo_credit_url"),
+    latitude: real("latitude"),
+    longitude: real("longitude"),
     /** 1 = free / very cheap, 4 = luxury */
     priceLevel: integer("price_level"),
     /** Volunteers: does this place take helpers in exchange for bed and food? */

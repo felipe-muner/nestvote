@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth";
 import { signOutAction } from "@/lib/actions";
 import { LogoMark } from "@/components/logo";
 import { NavLinks } from "@/components/home/nav-links";
+import { accountsEnabled } from "@/lib/features";
 
 
 /** Floating glass pill used on every page. */
@@ -23,14 +24,16 @@ export function HomeNav({ onHome = false }: { onHome?: boolean }) {
             <NavLinks onHome={onHome} />
           </div>
           <div className="flex items-center gap-1">
-            <Suspense fallback={<span className="hidden h-8 w-16 rounded-full bg-white/[0.06] sm:block" />}>
-              <NavAuth />
-            </Suspense>
+            {accountsEnabled ? (
+              <Suspense fallback={<span className="hidden h-8 w-16 rounded-full bg-white/[0.06] sm:block" />}>
+                <NavAuth />
+              </Suspense>
+            ) : null}
             <Link
-              href="/submit"
+              href={accountsEnabled ? "/submit" : "/cities"}
               className="group inline-flex h-10 items-center gap-2 rounded-full bg-white pl-4 pr-1.5 text-sm font-medium text-[#061109] transition hover:shadow-[0_0_30px_-6px_rgba(52,211,153,0.8)]"
             >
-              Add a place
+              {accountsEnabled ? "Add a place" : "Browse cities"}
               <span className="grid size-7 place-items-center rounded-full bg-emerald-500 text-white transition-transform duration-300 group-hover:-rotate-45">
                 <ArrowRight className="size-3.5" />
               </span>

@@ -100,7 +100,7 @@ const PLACES: RealPlace[] = [
     category: "wellness",
     description: "Gym with group classes: yoga, zumba, boxing and more.",
     address: "Ngũ Hành Sơn road, near Mỹ An (26RR+W7)",
-    website: "https://wonderfitness.vn",
+    // No website: wonderfitness.vn does not load (checked 2026-12-07).
     priceLevel: 2,
   },
   {
@@ -128,10 +128,15 @@ const PLACES: RealPlace[] = [
 ];
 
 /**
- * Photos published by each place on its own website, stored in public/img/places/da-nang and credited
- * to the place. Places that only have a Facebook page show a designed fallback until a photo is added.
+ * Photos published by each place itself (its website, Facebook page or owner photos on Google Maps),
+ * stored in public/img/places/da-nang and credited to the place.
  */
 const PHOTOS: Record<string, { credit: string; url: string }> = {
+  "loving-vegan": { credit: "Loving Vegan", url: "https://www.facebook.com/LovingVeganRestaurant/" },
+  "pig-gym": { credit: "PIG GYM", url: "https://www.facebook.com/piggym1" },
+  "my-an-sport-center": { credit: "My An Sport Center", url: "https://www.facebook.com/myansportcenter/" },
+  "leafy-kitchen": { credit: "Leafy Kitchen", url: "https://www.google.com/maps/search/Leafy+Kitchen+Healthy+Foods+%26+Drink+Da+Nang" },
+  "wonder-fitness": { credit: "Wonder Fitness", url: "https://www.google.com/maps/search/Wonder+Fitness+Center+Da+Nang" },
   "roots-plant-based-cafe": { credit: "Roots Plant-based Cafe", url: "https://rootsplantbasedcafe.com" },
   kurumi: { credit: "Kurumi", url: "https://kurumi.vn" },
   ivegan: { credit: "iVegan", url: "https://ivegansupershop.com" },
@@ -139,6 +144,22 @@ const PHOTOS: Record<string, { credit: string; url: string }> = {
   "cham-riverside": { credit: "Cham Riverside", url: "https://chamriverside.com" },
   "hideout-wellness-venue-spa": { credit: "Hideout Wellness", url: "https://hideoutwellness.com" },
   tamtaygym: { credit: "TamTay Gym", url: "https://tamtaygym.com" },
+};
+
+/** Pin positions, read from each place's Google Maps listing. */
+const COORDS: Record<string, [number, number]> = {
+  "roots-plant-based-cafe": [16.0486741, 108.2477863],
+  kurumi: [16.0456987, 108.2478571],
+  ivegan: [16.0487676, 108.2464587],
+  "loving-vegan": [16.0538197, 108.2445011],
+  "leafy-kitchen": [16.0632408, 108.2310503],
+  mesala: [16.0482612, 108.2426424],
+  "cham-riverside": [16.0240487, 108.2250006],
+  "hideout-wellness-venue-spa": [15.9709569, 108.2644013],
+  "wonder-fitness": [16.0422397, 108.2407284],
+  "my-an-sport-center": [16.0482172, 108.2443527],
+  tamtaygym: [16.0494093, 108.2468285],
+  "pig-gym": [16.0514995, 108.2458504],
 };
 
 async function main() {
@@ -163,6 +184,8 @@ async function main() {
       photo: photo ? `/img/places/da-nang/${slug}.jpg` : null,
       photoCredit: photo?.credit ?? null,
       photoCreditUrl: photo?.url ?? null,
+      latitude: COORDS[slug]?.[0] ?? null,
+      longitude: COORDS[slug]?.[1] ?? null,
       isSample: false,
     };
     await db

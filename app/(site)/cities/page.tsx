@@ -4,6 +4,7 @@ import { getCities } from "@/lib/queries";
 import { CityCard } from "@/components/city-card";
 import { ProfileTabs } from "@/components/profile-tabs";
 import { CardGridSkeleton, HeaderSkeleton } from "@/components/skeletons";
+import { accountsEnabled } from "@/lib/features";
 
 export const metadata = { title: "Cities" };
 
@@ -48,7 +49,7 @@ async function CityList({ searchParams }: Pick<PageProps<"/cities">, "searchPara
             aria-label="Search a city or country"
           />
         </form>
-        {q && rows.length === 0 ? <p className="text-sm text-muted-foreground">No city matches &ldquo;{q}&rdquo; yet. Add a place in it and it will appear.</p> : null}
+        {q && rows.length === 0 ? <p className="text-sm text-muted-foreground">No city matches &ldquo;{q}&rdquo; yet.{accountsEnabled ? " Add a place in it and it will appear." : ""}</p> : null}
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(({ city, placeCount, voteCount }) => (

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { BadgeCheck, ExternalLink, Laptop, MapPin, Sprout } from "lucide-react";
+import { BadgeCheck, ExternalLink, Laptop, Map as MapIcon, MapPin, Sprout } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { coverFor, photoFor } from "@/lib/images";
 import { CATEGORIES, PROFILES, PROFILE_IDS, RECOMMEND_MIN_VOTES, isProfileId } from "@/lib/profiles";
@@ -12,6 +12,7 @@ import { ProfileBadge } from "@/components/profile-badge";
 import { ReviewForm } from "@/components/review-form";
 import { PlaceSkeleton } from "@/components/skeletons";
 import { Stars } from "@/components/stars";
+import { accountsEnabled } from "@/lib/features";
 
 export async function generateMetadata(props: PageProps<"/[city]/[place]">) {
   const { city, place: placeSlug } = await props.params;
@@ -45,13 +46,18 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
     <div className="space-y-8">
       <HeroBanner
         compact
-        image={place.photo ?? coverFor(place.city.slug)}
-        credit={
-          place.photo && place.photoCredit
-            ? { by: place.photoCredit, profile: place.photoCreditUrl ?? place.website ?? "#" }
-            : photoFor(place.city.slug)
+        image={coverFor(place.city.slug)}
+        credit={photoFor(place.city.slug)}
+        alt={place.city.name}
+        inset={
+          place.photo
+            ? {
+                src: place.photo,
+                alt: place.name,
+                credit: place.photoCredit ? { by: place.photoCredit, profile: place.photoCreditUrl ?? place.website ?? "#" } : undefined,
+              }
+            : undefined
         }
-        alt={place.photo ? place.name : place.city.name}
         eyebrow={
           <>
             <Link className="underline" href={`/${place.city.slug}?profile=${defaultProfile}`}>
@@ -74,7 +80,7 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
         ) : null}
       </HeroBanner>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div className={accountsEnabled ? "grid gap-8 lg:grid-cols-[1fr_380px]" : "grid gap-8"}>
         <div className="space-y-10">
           <section className="space-y-3">
             {place.description ? <p className="text-lg text-muted-foreground">{place.description}</p> : null}
@@ -84,6 +90,14 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
                   <MapPin className="size-4" /> {place.address}
                 </span>
               ) : null}
+              <a
+                className="inline-flex items-center gap-1 underline"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.city.name}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapIcon className="size-4" /> Open in Google Maps
+              </a>
               {place.website ? (
                 <a className="inline-flex items-center gap-1 underline" href={place.website} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="size-4" /> Website
@@ -165,10 +179,12 @@ async function PlaceDetail({ params, searchParams }: Pick<PageProps<"/[city]/[pl
           </section>
         </div>
 
-        <aside className="space-y-3 lg:sticky lg:top-20 lg:self-start">
-          <h2 className="text-2xl">Your vote</h2>
-          <ReviewForm placeId={place.id} citySlug={place.city.slug} placeSlug={place.slug} defaultProfile={defaultProfile} signedIn={Boolean(session?.user)} />
-        </aside>
+        {accountsEnabled ? (
+          <aside className="space-y-3 lg:sticky lg:top-20 lg:self-start">
+            <h2 className="text-2xl">Your vote</h2>
+            <ReviewForm placeId={place.id} citySlug={place.city.slug} placeSlug={place.slug} defaultProfile={defaultProfile} signedIn={Boolean(session?.user)} />
+          </aside>
+        ) : null}
       </div>
     </div>
   );

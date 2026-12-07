@@ -8,6 +8,7 @@ import { auth, signIn, signOut } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { CATEGORY_IDS, PROFILE_IDS, TIP_KINDS, cities, places, reviews, tipVotes, tips } from "@/lib/db/schema";
 import { slugify } from "@/lib/slug";
+import { accountsEnabled } from "@/lib/features";
 
 export type ActionState = { ok: boolean; message: string } | null;
 
@@ -27,6 +28,7 @@ const reviewSchema = z.object({
 });
 
 export async function submitReview(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!accountsEnabled) return { ok: false, message: "Voting and adding places are not open yet." };
   const session = await auth();
   if (!session?.user?.id) return { ok: false, message: "Sign in to vote. It takes one click and keeps the ratings honest." };
 
@@ -76,6 +78,7 @@ const placeSchema = z.object({
 });
 
 export async function submitPlace(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!accountsEnabled) return { ok: false, message: "Voting and adding places are not open yet." };
   const session = await auth();
   if (!session?.user?.id) return { ok: false, message: "Sign in to add a place." };
 
@@ -122,6 +125,7 @@ const tipSchema = z.object({
 });
 
 export async function submitTip(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  if (!accountsEnabled) return { ok: false, message: "Voting and adding places are not open yet." };
   const session = await auth();
   if (!session?.user?.id) return { ok: false, message: "Sign in to share a tip." };
 
@@ -147,6 +151,7 @@ export async function submitTip(_prev: ActionState, formData: FormData): Promise
 }
 
 export async function voteTip(tipId: string, citySlug: string) {
+  if (!accountsEnabled) return;
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 

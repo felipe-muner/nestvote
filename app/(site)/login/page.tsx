@@ -3,10 +3,13 @@ import { demoLoginEnabled, googleConfigured } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { notFound } from "next/navigation";
+import { accountsEnabled } from "@/lib/features";
 
-export const metadata = { title: "Sign in" };
+export const metadata = { title: accountsEnabled ? "Sign in" : "Not found" };
 
 export default function LoginPage() {
+  if (!accountsEnabled) notFound();
   return (
     <div className="mx-auto max-w-md space-y-8 pt-8 text-center">
       <div className="space-y-3">

@@ -5,6 +5,7 @@ import type { CategoryId, ProfileId } from "@/lib/db/schema";
 import { PROFILES, PROFILE_IDS, RECOMMEND_MIN_VOTES } from "@/lib/profiles";
 import type { PlaceWithStats } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { accountsEnabled } from "@/lib/features";
 
 const CATEGORY_ICON: Record<CategoryId, LucideIcon> = {
   sleep: BedDouble,
@@ -111,7 +112,9 @@ export function PlaceCard({ place, citySlug, profile }: { place: PlaceWithStats;
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-white/55">
           <span>
             {s.votes === 0
-              ? `Be the first ${meta.label.toLowerCase()} to vote`
+              ? accountsEnabled
+                ? `Be the first ${meta.label.toLowerCase()} to vote`
+                : `No ${meta.label.toLowerCase()} votes yet`
               : s.votes < RECOMMEND_MIN_VOTES
                 ? `${s.votes} ${s.votes === 1 ? meta.label.toLowerCase() : meta.plural} · ${RECOMMEND_MIN_VOTES - s.votes} more to confirm`
                 : `${s.votes} ${meta.plural} rated it`}

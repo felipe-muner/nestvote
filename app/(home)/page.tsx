@@ -11,6 +11,7 @@ import { HomeNav } from "@/components/home/home-nav";
 import { LenisScroll } from "@/components/lenis-scroll";
 import { DarkFooter } from "@/components/home/site-footer";
 import { Reveal } from "@/components/reveal";
+import { accountsEnabled } from "@/lib/features";
 
 
 const STEPS = [
@@ -108,12 +109,14 @@ export default function HomePage() {
                 </span>
                 Pick a city
               </Link>
-              <Link
-                href="/submit"
-                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 text-[15px] text-white/80 backdrop-blur transition hover:border-white/30 hover:text-white"
-              >
-                Add a place <ArrowUpRight className="size-4" />
-              </Link>
+              {accountsEnabled ? (
+                <Link
+                  href="/submit"
+                  className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 text-[15px] text-white/80 backdrop-blur transition hover:border-white/30 hover:text-white"
+                >
+                  Add a place <ArrowUpRight className="size-4" />
+                </Link>
+              ) : null}
             </Reveal>
             <Reveal delay={360} className="mt-12">
               <Suspense fallback={<StatsSkeleton />}>
@@ -300,18 +303,24 @@ export default function HomePage() {
                   Someone like you needs it.
                 </span>
               </h2>
-              <p className="mx-auto mt-6 max-w-xl leading-relaxed text-white/60">Add it, vote as the profile you were, and the next nomad, volunteer or expat skips a week of searching.</p>
+              <p className="mx-auto mt-6 max-w-xl leading-relaxed text-white/60">
+                {accountsEnabled
+                  ? "Add it, vote as the profile you were, and the next nomad, volunteer or expat skips a week of searching."
+                  : "Pick a city and see the places people who travel like you already found, with real addresses and photos."}
+              </p>
             </Reveal>
             <Reveal delay={120} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/submit"
-                className="inline-flex h-[52px] items-center gap-3 rounded-full bg-white pl-1.5 pr-6 text-[15px] font-medium text-[#061109] shadow-[0_12px_44px_-12px_rgba(52,211,153,0.75)] transition hover:-translate-y-0.5"
-              >
-                <span className="grid size-10 place-items-center rounded-full bg-emerald-500 text-white">
-                  <Plus className="size-4" />
-                </span>
-                Add a place
-              </Link>
+              {accountsEnabled ? (
+                <Link
+                  href="/submit"
+                  className="inline-flex h-[52px] items-center gap-3 rounded-full bg-white pl-1.5 pr-6 text-[15px] font-medium text-[#061109] shadow-[0_12px_44px_-12px_rgba(52,211,153,0.75)] transition hover:-translate-y-0.5"
+                >
+                  <span className="grid size-10 place-items-center rounded-full bg-emerald-500 text-white">
+                    <Plus className="size-4" />
+                  </span>
+                  Add a place
+                </Link>
+              ) : null}
               <Link href="/cities" className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 text-[15px] text-white/80 backdrop-blur transition hover:border-white/30 hover:text-white">
                 Browse cities <ArrowUpRight className="size-4" />
               </Link>

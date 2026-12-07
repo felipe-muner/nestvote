@@ -7,10 +7,12 @@ import { CATEGORIES, PROFILES, isProfileId } from "@/lib/profiles";
 import { getCityBoard, getCityBySlug, getCityCostSnapshot, rankForProfile } from "@/lib/queries";
 import { HeroBanner } from "@/components/hero-banner";
 import { PlaceCard } from "@/components/place-card";
+import { PlaceMap, type MapPlace } from "@/components/place-map";
 import { ProfileTabs } from "@/components/profile-tabs";
 import { CityBoardSkeleton } from "@/components/skeletons";
 import { StatStrip } from "@/components/stat-strip";
 import { Button } from "@/components/ui/button";
+import { accountsEnabled } from "@/lib/features";
 
 export async function generateMetadata(props: PageProps<"/[city]">) {
   const { city: slug } = await props.params;
@@ -42,6 +44,25 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
   const ranked = rankForProfile(board, profile);
   const recommendedCount = ranked.filter((p) => p.stats[profile].recommended).length;
   const profileVotes = ranked.reduce((n, p) => n + p.stats[profile].votes, 0);
+  const pins: MapPlace[] = ranked.flatMap((p) =>
+    p.latitude !== null && p.longitude !== null
+      ? [
+          {
+            slug: p.slug,
+            name: p.name,
+            category: p.category,
+            categoryLabel: CATEGORIES[p.category].label,
+            lat: p.latitude,
+            lng: p.longitude,
+            photo: p.photo,
+            priceLevel: p.priceLevel,
+            street: p.address ? p.address.split(",")[0].trim() : null,
+            rating: p.stats[profile].votes > 0 ? { avg: p.stats[profile].avg, votes: p.stats[profile].votes, label: meta.plural } : null,
+            href: `/${city.slug}/${p.slug}?profile=${profile}`,
+          },
+        ]
+      : [],
+  );
 
   return (
     <div className="space-y-8">
@@ -68,12 +89,24 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
           <Button variant="outline" render={<Link href={`/${city.slug}/tips?profile=${profile}`} />}>
             <Lightbulb className="size-4" /> Insider tips: groups, discounts, long-term deals
           </Button>
-          <Button variant="ghost" render={<Link href={`/submit?city=${city.slug}`} />}>
-            <Plus className="size-4" /> Add a place
-          </Button>
+          {accountsEnabled ? (
+            <Button variant="ghost" render={<Link href={`/submit?city=${city.slug}`} />}>
+              <Plus className="size-4" /> Add a place
+            </Button>
+          ) : null}
           <span className="text-xs text-muted-foreground">Votes are weighted by stay length.</span>
         </div>
       </div>
+
+      {pins.length > 0 ? (
+        <section className="space-y-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-sans text-3xl font-light tracking-[-0.03em]">On the map</h2>
+            <span className="text-sm text-muted-foreground">Hover a pin to see the place</span>
+          </div>
+          <PlaceMap places={pins} />
+        </section>
+      ) : null}
 
       {meta.needs.map((cat) => {
         const list = ranked.filter((p) => p.category === cat);
@@ -99,7 +132,12 @@ async function CityBoard({ params, searchParams }: Pick<PageProps<"/[city]">, "p
 
       {ranked.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          Nothing here yet. <Link className="underline" href={`/submit?city=${city.slug}`}>Add the first place</Link>.
+          Nothing here yet.{" "}
+          {accountsEnabled ? (
+            <>
+              <Link className="underline" href={`/submit?city=${city.slug}`}>Add the first place</Link>.
+            </>
+          ) : null}
         </p>
       ) : null}
     </div>
