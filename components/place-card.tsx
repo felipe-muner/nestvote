@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, BedDouble, Dumbbell, Laptop, MapPin, PartyPopper, Sprout, Star, Users, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { BadgeCheck, BedDouble, Dumbbell, Laptop, MapPin, PartyPopper, Sprout, Star, Stethoscope, Users, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import type { CategoryId, ProfileId } from "@/lib/db/schema";
 import { PROFILES, PROFILE_IDS, RECOMMEND_MIN_VOTES } from "@/lib/profiles";
 import type { PlaceWithStats } from "@/lib/queries";
@@ -14,6 +14,7 @@ const CATEGORY_ICON: Record<CategoryId, LucideIcon> = {
   work: Laptop,
   community: Users,
   wellness: Dumbbell,
+  health: Stethoscope,
 };
 
 /** First part of the address: the street, which is what people recognise. */

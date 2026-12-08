@@ -20,7 +20,7 @@ export type ProfileId = (typeof PROFILE_IDS)[number];
 export const profileEnum = pgEnum("profile", PROFILE_IDS);
 
 // What a place is for.
-export const CATEGORY_IDS = ["sleep", "food", "fun", "work", "community", "wellness"] as const;
+export const CATEGORY_IDS = ["sleep", "food", "fun", "work", "community", "wellness", "health"] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 export const categoryEnum = pgEnum("category", CATEGORY_IDS);
 

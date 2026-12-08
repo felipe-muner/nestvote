@@ -130,6 +130,15 @@ const PLACES: RealPlace[] = [
     address: "33 Đỗ Bá, Ngũ Hành Sơn",
     priceLevel: 1,
   },
+  {
+    name: "Lotus Smile Dental Clinic",
+    category: "health",
+    description:
+      "Modern dental clinic for locals and international visitors, with English-speaking staff. Teeth whitening, veneers and implants; book online on its website.",
+    address: "104 Hoàng Hoa Thám, Thanh Khê",
+    website: "https://lotussmiledental.com",
+    priceLevel: null,
+  },
 ];
 
 /**
@@ -140,6 +149,7 @@ const PLACES: RealPlace[] = [
 const PHOTOS: Record<string, { credit: string; url: string; file?: string }> = {
   "loving-vegan": { credit: "Loving Vegan", url: "https://www.facebook.com/LovingVeganRestaurant/" },
   "pig-gym": { credit: "PIG GYM", url: "https://www.facebook.com/piggym1" },
+  "lotus-smile-dental-clinic": { credit: "Lotus Smile Dental", url: "https://lotussmiledental.com" },
   "my-an-sport-center": { credit: "My An Sport Center", url: "https://www.facebook.com/myansportcenter/" },
   "leafy-kitchen": { credit: "Leafy Kitchen", url: "https://www.google.com/maps/search/Leafy+Kitchen+Healthy+Foods+%26+Drink+Da+Nang" },
   "wonder-fitness": { credit: "Wonder Fitness", url: "https://www.google.com/maps/search/Wonder+Fitness+Center+Da+Nang" },
@@ -166,6 +176,7 @@ const COORDS: Record<string, [number, number]> = {
   "my-an-sport-center": [16.0482172, 108.2443527],
   tamtaygym: [16.0494093, 108.2468285],
   "pig-gym": [16.0514995, 108.2458504],
+  "lotus-smile-dental-clinic": [16.0675314, 108.2098769],
 };
 
 async function main() {

@@ -6,7 +6,7 @@ import "./place-map.css";
 import { useEffect, useRef, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { useRouter } from "next/navigation";
-import { BedDouble, Dumbbell, Laptop, MapPin, PartyPopper, Star, Users, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { BedDouble, Dumbbell, Laptop, MapPin, PartyPopper, Star, Stethoscope, Users, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import type { CategoryId } from "@/lib/db/schema";
 
 export type MapPlace = {
@@ -31,6 +31,7 @@ const ICON: Record<CategoryId, LucideIcon> = {
   work: Laptop,
   community: Users,
   wellness: Dumbbell,
+  health: Stethoscope,
 };
 
 function Pin({ category }: { category: CategoryId }) {

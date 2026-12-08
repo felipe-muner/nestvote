@@ -19,3 +19,4 @@ licence. If you own one of them and want it removed, open an issue.
 | my-an-sport-center.jpg | My An Sport Center | Owner photo on its Google Maps listing (https://www.facebook.com/myansportcenter/) |
 | leafy-kitchen.jpg | Leafy Kitchen | Owner photo on its Google Maps listing |
 | wonder-fitness.jpg | Wonder Fitness Center | Photo posted by the gym on its Google Maps listing |
+| lotus-smile-dental-clinic.jpg | Lotus Smile Dental | Owner photo on its Google Maps listing (https://lotussmiledental.com) |
