@@ -20,3 +20,4 @@ licence. If you own one of them and want it removed, open an issue.
 | leafy-kitchen.jpg | Leafy Kitchen | Owner photo on its Google Maps listing |
 | wonder-fitness.jpg | Wonder Fitness Center | Photo posted by the gym on its Google Maps listing |
 | lotus-smile-dental-clinic.jpg | Lotus Smile Dental | Owner photo on its Google Maps listing (https://lotussmiledental.com) |
+| moc-quan-seafood.jpg | Mộc Quán Seafood | https://mocseafood.com/moc-da-nang |

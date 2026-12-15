@@ -82,6 +82,15 @@ const PLACES: RealPlace[] = [
     website: "https://mesala.vn",
     priceLevel: 2,
   },
+  {
+    name: "Mộc Quán Seafood",
+    category: "food",
+    description:
+      "Rustic seafood restaurant near My Khe Beach, listed in the MICHELIN Guide. Live seafood from the tank, outdoor tables under fairy lights; known for lobster in garlic butter. Open 10:30am–10:30pm. Book ahead to skip the queue.",
+    address: "26 Tô Hiến Thành, An Hải",
+    website: "https://mocseafood.com",
+    priceLevel: 2,
+  },
 
   // Train & recover
   {
@@ -157,6 +166,7 @@ const PHOTOS: Record<string, { credit: string; url: string; file?: string }> = {
   kurumi: { credit: "Kurumi", url: "https://kurumi.vn" },
   ivegan: { credit: "iVegan", url: "https://ivegansupershop.com" },
   mesala: { credit: "Mesala", url: "https://mesala.vn" },
+  "moc-quan-seafood": { credit: "Mộc Quán Seafood", url: "https://mocseafood.com/moc-da-nang" },
   "cham-riverside": { credit: "Cham Riverside", url: "https://chamriverside.com" },
   "hideout-wellness-venue-spa": { credit: "Hideout Wellness", url: "https://hideoutwellness.com", file: "hideout-pool.jpg" },
   tamtaygym: { credit: "TamTay Gym", url: "https://tamtaygym.com" },
@@ -170,6 +180,7 @@ const COORDS: Record<string, [number, number]> = {
   "loving-vegan": [16.0538197, 108.2445011],
   "leafy-kitchen": [16.0632408, 108.2310503],
   mesala: [16.0482612, 108.2426424],
+  "moc-quan-seafood": [16.0640292, 108.2415578],
   "cham-riverside": [16.0240487, 108.2250006],
   "hideout-wellness-venue-spa": [15.9709569, 108.2644013],
   "wonder-fitness": [16.0422397, 108.2407284],
